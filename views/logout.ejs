@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top border-bottom border-secondary-subtle" style="background-color: #202225 !important;"><div class="container-fluid px-4"><!-- Marka ve Logo --><a class="navbar-brand d-flex align-items-center" href="/"><img src="https://media.discordapp.net/attachments/1426352787058593812/1426621931200843926/logo_gif.gif?ex=68ebe4b5&is=68ea9335&hm=f17f7bcd2899a117674fb5771a5eb9989586d35fc46bb6895efa2541097a9b1b&=" alt="Avora Bot" width="30" height="30" class="me-2 rounded-circle"><span class="fs-4" style="font-weight: 900; color: #5865f2;">AVORA</span><span class="ms-2 fs-5 text-white-50">DASHBOARD</span></a>    <!-- Hamburger Menü Butonu (Mobil) -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navigasyon Bağlantıları ve Kullanıcı/Giriş Kısmı -->
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <!-- Sol/Orta Navigasyon Linkleri (Geniş Ekranda Sol/Ortada) -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+                <a class="nav-link text-white-50" href="/dashboard">Ana Sayfa</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white-50" href="/features">Özellikler</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white-50" href="/support">Destek</a>
+            </li>
+        </ul>
+
+        <!-- Kullanıcı Durumu (Sağda) -->
+        <div class="d-flex align-items-center">
+            <% if (user) { %>
+                <!-- Giriş Yapılmış Durum -->
+                <span class="text-white me-3 d-none d-lg-inline">Hoş Geldin, <strong style="color: #dcddde;"><%= user.username %></strong></span>
+                <img src="https://cdn.discordapp.com/avatars/<%= user.id %>/<%= user.avatar %>.png" alt="User Avatar" width="40" height="40" class="rounded-circle me-3">
+                
+                <!-- Kontrol Paneli Butonu (Mavi) -->
+                <a href="/dashboard" class="btn btn-primary me-2 btn-sm" style="background-color: #5865f2; border-color: #5865f2;">
+                    <i class="fas fa-tachometer-alt"></i> Kontrol Paneli
+                </a>
+                
+                <!-- Çıkış Butonu (Açık Gri Çizgili) -->
+                <a href="/logout" class="btn btn-outline-light btn-sm" style="border-color: #dcddde; color: #dcddde;">
+                    <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+                </a>
+            <% } else { %>
+                <!-- Giriş Yapılmamış Durum -->
+                <a href="/auth/discord" class="btn btn-primary" style="background-color: #5865f2; border-color: #5865f2;">
+                    <i class="fab fa-discord me-1"></i> Discord ile Giriş Yap
+                </a>
+            <% } %>
+        </div>
+    </div>
+</div>
+</nav>

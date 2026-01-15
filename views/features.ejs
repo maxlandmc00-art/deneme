@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <%- include('_header', { pageTitle: 'Avora Bot Özellikleri' }) %>
+    <style>
+        .feature-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            background-color: #2f3136; /* Discord koyu gri */
+            border: 1px solid #4f545c;
+            /* Yükseklik kartları eşit tutmak için kaldırıldı, h-100 kullanılıyor */
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        .feature-icon {
+            color: #5865f2; /* Discord mavi */
+            font-size: 2rem;
+        }
+        /* Yeni İstatistik Kartı Stili */
+        .stat-card {
+            background-image: url('https://media.discordapp.net/attachments/1426352787058593812/1426731018743844985/image.png?ex=68ee448e&is=68ecf30e&hm=fbcf7fd3cc76742de9fc22317840e9924d0dd8bdc42b08205355472ad6f30110&=&format=webp&quality=lossless'); /* Arka plan görseli */
+            background-size: cover; /* Görseli kapsayacak şekilde boyutlandır */
+            background-position: center; /* Görseli ortala */
+            color: white;
+            padding: 5rem; /* Padding 10rem'den 5rem'e düşürüldü */
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+        .stat-card h2 {
+            font-size: 6rem; /* Sayı boyutu (önce 3.5rem idi) BÜYÜTÜLDÜ */
+            font-weight: 700;
+            line-height: 1;
+        }
+        .stat-card p {
+            font-size: 2.5rem; /* Metin boyutu (önce 1.2rem idi) BÜYÜTÜLDÜ */
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white">
+
+<div class="container-fluid">
+    <div class="row no-gutters">
+
+        <% 
+        // KRİTİK KONTROL: Sadece guild tanımlıysa sol menüyü çağır. 
+        if (typeof guild !== 'undefined' && guild) { 
+        %>
+            <%- include('_navbar') %>
+        <% } %>
+        
+        <div class="<%= (typeof guild !== 'undefined' && guild) ? 'col-md-9' : 'col-md-12' %> p-5" style="padding-top: 30px !important;">
+            
+            <h1 class="mb-4 fw-bold" style="color: #dcddde;">Avora Bot Özellikleri</h1>
+            <p class="lead text-white-50">Avora Bot'un sunucunuz için sunduğu tüm güçlü ve kullanışlı sistemleri keşfedin. Ayarlara erişmek için lütfen <a href="/dashboard" class="text-primary fw-bold text-decoration-none">Kontrol Paneli'nden bir sunucu seçin</a>.</p>
+            
+            <hr class="border-secondary-subtle mb-5">
+            
+            <div class="row mb-5">
+                <div class="col-30">
+                    <div class="stat-card">
+                        <% 
+                        // serverCount değişkeninin web/server.js üzerinden buraya aktarıldığını varsayıyoruz.
+                        // Aktarılmadıysa, lütfen server.js dosyanızdaki render kodunu güncelleyin.
+                        const count = (typeof serverCount !== 'undefined' && serverCount) ? serverCount : '12.345'; // Varsayılan değer
+                        %>
+                        <h2 class="mb-0">
+                            <%= count %>
+                        </h2>
+                        <p class="mb-0 fw-bold">Sunucudayım!</p>
+                    </div>
+                </div>
+            </div>
+            <h3 class="mb-4 fw-bold" style="color: #dcddde;">Temel Sistemler</h3>
+
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card p-4 feature-card h-100 rounded-lg">
+                        <div class="feature-icon mb-3"><i class="fas fa-user-plus"></i></div>
+                        <h5 class="card-title fw-bold">Oto Rol Yönetimi</h5>
+                        <p class="card-text text-white-50">Sunucuya yeni katılan üyelere otomatik olarak rol atama. İnsan doğrulaması ve güvenliği artırın.</p>
+                        <a href="/dashboard" class="mt-auto btn btn-sm btn-outline-primary" style="border-color: #5865f2; color: #5865f2;">Ayarlara Git</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card p-4 feature-card h-100 rounded-lg">
+                        <div class="feature-icon mb-3"><i class="fas fa-smile"></i></div>
+                        <h5 class="card-title fw-bold">Emoji Rol Sistemi</h5>
+                        <p class="card-text text-white-50">Kullanıcıların bir mesaja tepki vererek rol almasını veya rol kaybetmesini sağlayın.</p>
+                        <a href="/dashboard" class="mt-auto btn btn-sm btn-outline-primary" style="border-color: #5865f2; color: #5865f2;">Ayarlara Git</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card p-4 feature-card h-100 rounded-lg">
+                        <div class="feature-icon mb-3"><i class="fas fa-envelope"></i></div>
+                        <h5 class="card-title fw-bold">Embed Mesaj Oluştur</h5>
+                        <p class="card-text text-white-50">Gelişmiş Discord Embed mesajlarını kolayca tasarlayın ve sunucunuza gönderin.</p>
+                        <a href="/dashboard" class="mt-auto btn btn-sm btn-outline-primary" style="border-color: #5865f2; color: #5865f2;">Ayarlara Git</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card p-4 feature-card h-100 rounded-lg">
+                        <div class="feature-icon mb-3"><i class="fas fa-history"></i></div>
+                        <h5 class="card-title fw-bold">Log Kanalı</h5>
+                        <p class="card-text text-white-50">Sunucudaki önemli eylemleri (silinen mesajlar, rol değişiklikleri vb.) takip edin.</p>
+                        <a href="/dashboard" class="mt-auto btn btn-sm btn-outline-primary" style="border-color: #5865f2; color: #5865f2;">Ayarlara Git</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card p-4 feature-card h-100 rounded-lg">
+                        <div class="feature-icon mb-3"><i class="fas fa-reply-all"></i></div>
+                        <h5 class="card-title fw-bold">Oto Cevap Sistemi</h5>
+                        <p class="card-text text-white-50">Belirli kelimeler veya ifadeler tetiklendiğinde botun otomatik olarak yanıt vermesini sağlayın.</p>
+                        <a href="/dashboard" class="mt-auto btn btn-sm btn-outline-primary" style="border-color: #5865f2; color: #5865f2;">Ayarlara Git</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card p-4 feature-card h-100 rounded-lg">
+                        <div class="feature-icon mb-3"><i class="fas fa-users-cog"></i></div>
+                        <h5 class="card-title fw-bold">Kullanıcı Yönetimi</h5>
+                        <p class="card-text text-white-50">Web panel üzerinden kullanıcıları sunucudan atın (kick), yasaklayın (ban) veya susturun (mute).</p>
+                        <a href="/dashboard" class="mt-auto btn btn-sm btn-outline-primary" style="border-color: #5865f2; color: #5865f2;">Ayarlara Git</a>
+                    </div>
+                </div>
+                
+            </div>
+
+        </div>
+        </div>
+    </div>
+<%- include('_footer') %>

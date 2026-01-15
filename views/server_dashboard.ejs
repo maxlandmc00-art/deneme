@@ -1,0 +1,40 @@
+<%#Bu dosya, bir sunucu seçildikten sonra gösterilen Genel Bakış (Overview) sayfasını içerir._header, _navbar ve _footer dosyaları modüler yapıyı tamamlar.%><%- include('_header', {user: typeof user !== 'undefined' ? user : null,guild: typeof guild !== 'undefined' ? guild : null,pageTitle: 'Genel Bakış'}) %><%# Sunucu ayarları sayfasının ana yapısı (Header'daki Nav Bar'ın altından devam eder) %><div class="container-fluid"><div class="row no-gutters">    <%# Sol Navigasyon Menüsü (Ayrı bir dosya olarak include edildi) %>
+    <%- include('_navbar', { currentPath: 'overview' }) %>
+
+    <%# Sağ İçerik Alanı %>
+    <div class="col-md-9 p-5" style="padding-top: 30px !important;">
+        
+        <h1 class="mb-4 text-white display-6">Genel Bakış: <%= guild.name %></h1>
+        
+        <div class="card shadow-lg p-5 mb-5" style="background-color: #2F3136; border: 1px solid #40444B;">
+            <h2 class="card-title fs-2 mb-4" style="color: #5865f2;"><i class="fas fa-info-circle me-3"></i> SUNUCU BİLGİLERİ</h2>
+            <p class="text-secondary fs-5">Bu sayfa, sunucunuzun temel durumunu gösterir. Sol menüyü kullanarak ayarları yönetmeye başlayabilirsiniz.</p>
+            
+            <ul class="list-group list-group-flush mt-3">
+                 <li class="list-group-item d-flex justify-content-between" style="background-color: #40444B; color: white; border-bottom: 1px solid #36393F;">
+                     <span class="fw-bold">Üye Sayısı:</span>
+                     <%# memberCount değerinin tanımlı olup olmadığı kontrol edilir %>
+                     <span><%= typeof guild.memberCount !== 'undefined' ? guild.memberCount : 'Yükleniyor...' %></span>
+                 </li>
+                 <li class="list-group-item d-flex justify-content-between" style="background-color: #40444B; color: white; border-bottom: 1px solid #36393F;">
+                     <span class="fw-bold">Kurucu:</span>
+                     <%# owner ve owner.user.tag değerlerinin tanımlı olup olmadığı kontrol edilir %>
+                     <span><%= (guild.owner && guild.owner.user && guild.owner.user.tag) ? guild.owner.user.tag : "Bilinmiyor" %></span>
+                 </li>
+                 <li class="list-group-item d-flex justify-content-between" style="background-color: #40444B; color: white;">
+                     <span class="fw-bold">Bölge:</span>
+                     <%# region değerinin tanımlı olup olmadığı kontrol edilir %>
+                     <span><%= guild.region || "Otomatik" %></span>
+                 </li>
+            </ul>
+        </div>
+        
+        <div class="text-center">
+            <a href="/dashboard" class="btn btn-secondary btn-lg" style="background-color: #4F545C; border-color: #4F545C;">
+                <i class="fas fa-arrow-left me-1"></i> Sunucu Listesine Geri Dön
+            </a>
+        </div>
+
+    </div>
+</div>
+</div><%# Footer'ı dahil et (açık div'leri kapatır) %><%- include('_footer') %>

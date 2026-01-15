@@ -1,0 +1,79 @@
+<%#Bu dosya, hem giriş ekranı hem de sunucu listesi (dashboard) içeriğini barındırır.Genel HTML yapısı _header ve _footer tarafından sağlanır.%><%- include('_header', {user: typeof user !== 'undefined' ? user : null,pageTitle: 'Avora Bot Yönetim Paneli'}) %><%# Giriş Yapılmamış Durum: Login Ekranını Göster %><% if(typeof login !== 'undefined' && login) { %><div class="login-container d-flex justify-content-center align-items-center vh-100"><div class="card p-5 text-center" style="max-width: 500px; border: 3px solid var(--color-discord-blue); background-color: var(--color-dark-surface);"><div class="card-body"><i class="fas fa-robot fa-6x mb-4 text-white" style="text-shadow: 0 0 15px rgba(88, 101, 242, 0.5);"></i><h1 class="card-title mb-2" style="font-size: 2.5rem; color: var(--color-discord-blue);">AVORA BOT PANELİ</h1><p class="lead mb-5 text-light" style="font-size: 1.1rem;">Ayarlarınızı güvenle yönetmek için Discord hesabınızla giriş yapın.</p>            <a href="/login" class="btn btn-primary btn-lg w-100 py-3" style="background-color: #5865f2; border-color: #5865f2;">
+                <i class="fab fa-discord me-2"></i> DİSCORD İLE GİRİŞ YAP
+            </a>
+        </div>
+    </div>
+</div>
+<% } else { %><%# Giriş Yapılmış Durum: Sunucu Listesini Göster %><%# Bu kısım, global header/navbar'ın hemen altından başlar %>
+<div class="full-width-header-banner">
+    <img 
+        src="https://media.discordapp.net/attachments/1394463385634213968/1426700381118795826/image.png?ex=68ee2805&is=68ecd685&hm=ec66eda2ed2012b650b60a2e31f51931d1a388ae097f27cdaba88816738da5cd&=&format=webp&quality=lossless" 
+        alt="Avora Dashboard Başlık Görseli"
+    >
+</div>
+
+<div class="container main-content mt-5 pt-5">
+    
+    <h1 class="text-white display-4" style="font-weight: 1000; margin-bottom: 0.5rem !important;">SUNUCULARINIZ</h1>
+    <p class="lead text-muted mb-5">Yönetici yetkisine sahip olduğunuz sunuculardan birini seçerek bot ayarlarını düzenleyin.</p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-4">
+        <% if (typeof guilds !== 'undefined' && guilds.length > 0) { %>
+            <% guilds.forEach(guild => { %>
+                <div class="col">
+                    <div class="card h-100 server-card">
+                        <div class="card-banner">
+                            <% 
+                                const defaultBannerUrl = 'https://media.discordapp.net/attachments/1394463385634213968/1426697445110186146/image.png?ex=68ee2549&is=68ecd3c9&hm=da9e70dbbf08ad4c67b338bc3809acf654e563685dea22bdb6e6642d240ef465&=&format=webp&quality=lossless';
+                                
+                                let bannerUrl;
+                                if (guild.banner) {
+                                    const bannerExtension = guild.banner.startsWith('a_') ? '.gif' : '.png';
+                                    bannerUrl = `https://cdn.discordapp.com/banners/${guild.id}/${guild.banner}${bannerExtension}?size=512`;
+                                } else {
+                                    bannerUrl = defaultBannerUrl; 
+                                }
+                            %>
+                            <img 
+                                src="<%= bannerUrl %>" 
+                                alt="Sunucu Bannerı" 
+                                class="img-fluid"
+                            >
+                        </div>
+                        
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <% 
+                                    const iconUrl = guild.icon 
+                                        ? `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=64` 
+                                        : 'https://cdn.discordapp.com/embed/avatars/0.png?size=64';
+                                %>
+                                <img src="<%= iconUrl %>" alt="Sunucu İkonu" class="server-icon me-3">
+                                
+                                <h5 class="card-title text-white flex-grow-1 text-truncate">
+                                    <%= guild.name %>
+                                </h5>
+                            </div>
+                            
+                            <p class="card-text mb-4"><i class="fas fa-user-shield me-1"></i> Yönetici Yetkisi: **Evet**</p>
+                            
+                            <a href="/server/<%= guild.id %>/dashboard" class="btn btn-primary btn-lg mt-auto" style="background-color: #5865f2; border-color: #5865f2;">
+                                <i class="fas fa-cog me-1"></i> AYARLARA GİT
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <div class="col-12">
+                <div class="alert alert-danger p-4" role="alert" style="background-color: #992d22; border: 1px solid #7d1f1f;">
+                    <h4 class="alert-heading" style="color: var(--color-text-white); font-weight: 900;">
+                        <i class="fas fa-exclamation-triangle me-3"></i>YÖNETİCİ YETKİSİ GEREKLİ!
+                    </h4>
+                    <p class="mb-0">Yönetici yetkisine sahip olduğunuz aktif bir sunucu bulunamadı veya botunuz bu sunuculardan hiçbirinde değil. Lütfen **Admin** yetkisine sahip olduğunuz bir sunucuda botu davet ettiğinizden emin olun.</p>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+<% } %><%# Footer'ı dahil et (açık div'leri kapatır) %><%- include('_footer') %>

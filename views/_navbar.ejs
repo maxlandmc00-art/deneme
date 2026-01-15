@@ -1,0 +1,36 @@
+<div class="sidebar"> 
+
+    <div class="sidebar-title">
+        <i class="fas fa-list-ul me-2"></i> KATEGORİLER
+    </div>
+
+    <ul class="sidebar-menu">
+        
+        <li class="<%= page === 'dashboard' ? 'active' : '' %>">
+            <a href="/server/<%= guild.id %>/dashboard" class="nav-link">
+                <i class="fas fa-server me-2"></i> Genel Bakış
+            </a>
+        </li> 
+
+        
+        <li class="<%= page === 'autorole' ? 'active' : '' %>">
+            <a href="/server/<%= guild.id %>/autorole" class="nav-link">
+                <i class="fas fa-user-plus me-2"></i> Oto Rol Yönetimi
+            </a>
+        </li>
+
+        <li class="<%= page === 'reactionrole' ? 'active' : '' %>">
+            <a href="/server/<%= guild.id %>/reactionrole" class="nav-link">
+                <i class="fas fa-smile me-2"></i> Emoji Rol Sistemi
+            </a>
+        </li>
+        
+        <li class="<%= page === 'embed' ? 'active' : '' %>">
+            <a href="/server/<%= guild.id %>/embed" class="nav-link">
+                <i class="fas fa-envelope me-2"></i> Embed Mesaj Oluştur
+            </a>
+        </li>
+
+        
+    </ul>
+</div>

@@ -1,0 +1,46 @@
+<!-- Header'ı dahil ederken, o dosyanın ihtiyaç duyduğu değişkenleri (user, guild, pageTitle) aktarıyoruz --><%- include('_header', { user: user, guild: guild, pageTitle: 'Oto Rol Yönetimi' }) %><!-- Yan Navigasyon Çubuğu dahil edilir --><%- include('_navbar') %><!-- Ana İçerik Alanı --><div class="col-md-9 p-5" style="padding-top: 30px !important;"><h1 class="mb-4 text-white display-6">Ayarlar: <%= guild.name %></h1>
+
+<% if (req.query.success) { %>
+    <div class="alert alert-success alert-dismissible fade show border-0 p-3" role="alert" style="background-color: #43B581; color: white; font-size: 1.1rem;">
+        <i class="fas fa-check-circle me-2"></i> KAYDEDİLDİ! Oto Rol ayarı başarıyla kaydedildi.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% } %>
+<% if (req.query.error) { %>
+    <div class="alert alert-danger alert-dismissible fade show border-0 p-3" role="alert" style="background-color: #F04747; color: white; font-size: 1.1rem;">
+        <i class="fas fa-times-circle me-2"></i> HATA! Ayarlar kaydedilirken bir sorun oluştu.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% } %>
+
+<div class="card shadow-lg p-5 mb-5">
+    <h2 class="card-title fs-2 mb-4"><i class="fas fa-user-plus me-3"></i> OTOMATİK ROL YÖNETİMİ</h2>
+    <p class="text-secondary fs-5 mb-4">Sunucuya yeni katılan üyelere otomatik olarak verilecek rolü buradan seçin. **(Botun rolünden alttaki roller listelenir.)**</p>
+    
+    <form method="POST" action="/server/<%= guild.id %>/autorole">
+        <div class="mb-5">
+            <label for="roleSelect" class="form-label text-light fs-4 mb-3" style="font-weight: 700;">VERİLECEK ROLÜ SEÇİN:</label>
+            <select class="form-select" id="roleSelect" name="role_id" required>
+                <option value="none" <%= !currentRoleId || currentRoleId === 'none' ? 'selected' : '' %>>
+                    [Oto Rolü Kapat] - Şu Anki Ayar: <%= currentRoleId === 'none' ? 'KAPATILDI' : 'YOK' %>
+                </option>
+                
+                <% roles.forEach(role => { %>
+                    <option value="<%= role.id %>" <%= currentRoleId === role.id ? 'selected' : '' %> style="color: <%= role.hexColor === '#000000' ? 'inherit' : role.hexColor %>; font-weight: <%= currentRoleId === role.id ? 'bold' : 'normal' %>;">
+                        <%= role.name %> <%= currentRoleId === role.id ? ' (AKTİF ROL)' : '' %>
+                    </option>
+                <% }); %>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success btn-lg mt-2 w-100">
+            <i class="fas fa-save me-1"></i> AYARLARI KAYDET
+        </button>
+    </form>
+</div>
+
+<div class="text-center">
+    <a href="/dashboard" class="btn btn-secondary btn-lg">
+        <i class="fas fa-arrow-left me-1"></i> Sunucu Listesine Geri Dön
+    </a>
+</div>
+</div><!-- Footer'ı dahil eder --><%- include('_footer') %>

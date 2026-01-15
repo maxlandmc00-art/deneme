@@ -1,0 +1,94 @@
+<%# Güncellenmiş Destek Merkezi Sayfası - views/support.ejs %>
+<%- include('_header', {user: typeof user !== 'undefined' ? user : null, pageTitle: 'Avora Bot Destek Merkezi'}) %>
+
+<div class="full-width-header-banner">
+    <img 
+        src="https://media.discordapp.net/attachments/1394463385634213968/1426700381118795826/image.png?ex=68ee2805&is=68ecd685&hm=ec66eda2ed2012b650b60a2e31f51931d1a388ae097f27cdaba88816738da5cd&=&format=webp&quality=lossless" 
+        alt="Avora Destek Başlık Görseli"
+    >
+</div>
+
+<div class="container main-content mt-5 pt-5">
+    
+    <h1 class="text-white display-4" style="font-weight: 1000; margin-bottom: 0.5rem !important;">GELİŞMİŞ DESTEK MERKEZİ</h1>
+    <p class="lead text-muted mb-5">Sorunlarınızı hızla çözmek veya bizimle iletişime geçmek için size en uygun seçeneği belirleyin.</p>
+
+    <div class="row g-4 mb-5">
+        
+        <%# 1. Destek Sunucusu Kartı (ANA URL DEĞİŞTİRİLDİ) %>
+        <div class="col-12 col-lg-4">
+            <div class="card h-100 p-4 text-center support-card" style="background-color: #2F3136; border: 3px solid #5865f2;">
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <i class="fab fa-discord fa-5x mb-3" style="color: #5865f2;"></i>
+                    <h5 class="card-title text-white mb-2" style="font-weight: 700;">CANLI DESTEK</h5>
+                    <p class="card-text text-light flex-grow-1">Topluluğumuza katılın! Anında yardım, kişisel destek ve güncel duyurular.</p>
+                    <%# İSTENEN ÖZEL URL EKLENDİ %>
+                    <a href="https://invidget.switchblade.xyz/npm" target="_blank" class="btn btn-primary btn-lg mt-3" style="background-color: #5865f2; border-color: #5865f2; font-weight: bold;">
+                        <i class="fas fa-headset me-2"></i> DESTEK SUNUCUSUNA KATIL
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <%# 2. Sıkça Sorulan Sorular (SSS) Kartı %>
+        <div class="col-12 col-lg-4">
+            <div class="card h-100 p-4 text-center support-card" style="background-color: #2F3136; border: 3px solid #FAA81A;">
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <i class="fas fa-question-circle fa-5x mb-3" style="color: #FAA81A;"></i>
+                    <h5 class="card-title text-white mb-2" style="font-weight: 700;">SIKÇA SORULAN SORULAR</h5>
+                    <p class="card-text text-light flex-grow-1">Kurulum, yetkilendirme ve sık karşılaşılan hataların çözümlerini bulun.</p>
+                    <a href="/faq" class="btn btn-warning btn-lg mt-3" style="background-color: #FAA81A; border-color: #FAA81A; color: black; font-weight: bold;">
+                        <i class="fas fa-search me-2"></i> SSS'Yİ GÖRÜNTÜLE
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <%# 3. Hata Bildirimi (Bug Report) Kartı %>
+        <div class="col-12 col-lg-4">
+            <div class="card h-100 p-4 text-center support-card" style="background-color: #2F3136; border: 3px solid #992D22;">
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <i class="fas fa-bug fa-5x mb-3" style="color: #992D22;"></i>
+                    <h5 class="card-title text-white mb-2" style="font-weight: 700;">HATA BİLDİRİMİ</h5>
+                    <p class="card-text text-light flex-grow-1">Botta bir sorun mu buldunuz? Geliştirmemize yardımcı olmak için bize bildirin.</p>
+                    <%# ROTA DÜZELTİLDİ %>
+                    <a href="/bug-report" class="btn btn-danger btn-lg mt-3" style="background-color: #992D22; border-color: #992D22; font-weight: bold;">
+                        <i class="fas fa-pen-nib me-2"></i> FORMU DOLDUR
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <%# Geliştirici ve Resmi İletişim Bilgileri %>
+    <hr style="border-color: #4f545c; margin-top: 4rem; margin-bottom: 3rem;">
+    
+    <div class="text-center mb-5">
+        <h2 class="text-white mb-4" style="font-weight: 1000;">DİĞER İLETİŞİM KANALLARI</h2>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-5 mb-4">
+            <div class="p-4 rounded h-100" style="background-color: #202225; border: 1px solid #4f545c;">
+                <h4 class="text-white mb-3"><i class="fas fa-envelope me-2" style="color: #6A85CC;"></i> Resmi E-Posta</h4>
+                <p class="text-light mb-1">
+                    İşbirlikleri, gizlilik ve kurumsal iletişim için:
+                </p>
+                <code class="d-block p-2 mt-2 text-center text-white rounded" style="background-color: #36393f;">support@avorabot.com</code>
+            </div>
+        </div>
+        
+        <div class="col-md-5 mb-4">
+            <div class="p-4 rounded h-100" style="background-color: #202225; border: 1px solid #4f545c;">
+                <h4 class="text-white mb-3"><i class="fas fa-code me-2" style="color: #6A85CC;"></i> Geliştirici İletişimi</h4>
+                <p class="text-light mb-1">
+                    Geliştiricilerle doğrudan iletişime geçmek için Discord adresi:
+                </p>
+                <code class="d-block p-2 mt-2 text-center text-white rounded" style="background-color: #36393f;">AvoraDev (Örnek Kullanıcı Adı)</code>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<%- include('_footer') %>

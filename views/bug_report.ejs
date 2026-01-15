@@ -1,0 +1,84 @@
+<%# Hata Bildirim Sayfası - views/bug_report.ejs %>
+<%- include('_header', {user: typeof user !== 'undefined' ? user : null, pageTitle: 'Avora Bot Hata Bildirimi'}) %>
+
+<%# ... (Sayfanın Üst Kısmı Aynı Kaldı) ... %>
+
+<div class="full-width-header-banner">
+    <img 
+        src="https://media.discordapp.net/attachments/1394463385634213968/1426700381118795826/image.png?ex=68ee2805&is=68ecd685&hm=ec66eda2ed2012b650b60a2e31f51931d1a388ae097f27cdaba88816738da5cd&=&format=webp&quality=lossless" 
+        alt="Avora Hata Bildirim Başlık Görseli"
+    >
+</div>
+
+<div class="container main-content mt-5 pt-5">
+    
+    <h1 class="text-white display-4" style="font-weight: 1000; margin-bottom: 0.5rem !important;">HATA BİLDİRİM FORMU <i class="fas fa-bug" style="color: #992D22;"></i></h1>
+    <p class="lead text-muted mb-5">Botun stabil çalışmasına yardımcı olun. Lütfen karşılaştığınız hatayı mümkün olduğunca detaylı açıklayın.</p>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card p-5" style="background-color: #2F3136; border: 3px solid #992D22;">
+                <div class="card-body">
+                    
+                    <%# target="_blank" KALDIRILDI - Form aynı sayfada POST edilmeli %>
+                    <form action="/submit-bug" method="POST"> 
+                        
+                        <div class="mb-4">
+                            <label for="reporterName" class="form-label text-white"><i class="fas fa-user me-2"></i> Adınız / Discord ID'niz:</label>
+                            <input type="text" class="form-control" id="reporterName" name="reporterName" 
+                                value="<%= typeof user !== 'undefined' && user ? (user.username + '#' + user.discriminator) : '' %>"
+                                style="background-color: #40444B; border: 1px solid #202225; color: white;" 
+                                required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="serverID" class="form-label text-white"><i class="fas fa-server me-2"></i> Hatanın Görüldüğü Sunucu ID'si:</label>
+                            <input type="text" class="form-control" id="serverID" name="serverID" 
+                                placeholder="Örn: 123456789012345678"
+                                style="background-color: #40444B; border: 1px solid #202225; color: white;" 
+                                required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="bugTitle" class="form-label text-white"><i class="fas fa-heading me-2"></i> Hatanın Kısa Başlığı:</label>
+                            <input type="text" class="form-control" id="bugTitle" name="bugTitle" 
+                                placeholder="Örn: /ban komutu çalışmıyor."
+                                style="background-color: #40444B; border: 1px solid #202225; color: white;" 
+                                required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="bugDescription" class="form-label text-white"><i class="fas fa-file-alt me-2"></i> Hatanın Detaylı Açıklaması:</label>
+                            <textarea class="form-control" id="bugDescription" name="bugDescription" rows="6" 
+                                placeholder="Hatanın ne zaman, nerede ve hangi adımlarla oluştuğunu detaylıca anlatın. (Örn: 'Kanalı silip tekrar oluşturduktan sonra /log ayarı sıfırlandı.')"
+                                style="background-color: #40444B; border: 1px solid #202225; color: white;" 
+                                required></textarea>
+                            <small class="form-text text-muted">Açıklamanız ne kadar detaylı olursa, çözümü o kadar hızlı olur.</small>
+                        </div>
+                        
+                        <div class="mb-5 form-check">
+                            <input type="checkbox" class="form-check-input" id="canBeContacted" name="canBeContacted" checked style="background-color: #992D22; border-color: #992D22;">
+                            <label class="form-check-label text-white" for="canBeContacted">Detaylı bilgi için Discord üzerinden iletişime geçilmesine izin veriyorum.</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-lg w-100" style="background-color: #992D22; border-color: #992D22; color: white; font-weight: bold;">
+                            <i class="fas fa-paper-plane me-2"></i> HATAYI BİLDİR
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <%# Destek Sunucusuna Yönlendirme (URL DEĞİŞTİRİLDİ) %>
+    <div class="text-center mt-5 pt-5 pb-5">
+        <p class="lead text-muted mb-4">Hata bildirimi yapmak yerine Discord sunucumuzda anlık destek mi almak istersiniz?</p>
+        <a href="https://invidget.switchblade.xyz/npm" target="_blank" class="btn btn-secondary btn-lg" style="background-color: #4f545c; border-color: #4f545c; font-weight: bold;">
+            <i class="fas fa-comments me-2"></i> Discord'a Git
+        </a>
+    </div>
+
+</div>
+
+<%- include('_footer') %>

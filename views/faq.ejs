@@ -1,0 +1,100 @@
+<%# Sıkça Sorulan Sorular Sayfası - views/faq.ejs %>
+<%- include('_header', {user: typeof user !== 'undefined' ? user : null, pageTitle: 'Avora Bot Sıkça Sorulan Sorular'}) %>
+
+<%# ... (Sayfanın Üst Kısmı Aynı Kaldı) ... %>
+
+<div class="full-width-header-banner">
+    <img 
+        src="https://media.discordapp.net/attachments/1394463385634213968/1426700381118795826/image.png?ex=68ee2805&is=68ecd685&hm=ec66eda2ed2012b650b60a2e31f51931d1a388ae097f27cdaba88816738da5cd&=&format=webp&quality=lossless" 
+        alt="Avora FAQ Başlık Görseli"
+    >
+</div>
+
+<div class="container main-content mt-5 pt-5">
+    
+    <h1 class="text-white display-4" style="font-weight: 1000; margin-bottom: 0.5rem !important;">SIKÇA SORULAN SORULAR <i class="fas fa-question-circle" style="color: #FAA81A;"></i></h1>
+    <p class="lead text-muted mb-5">Botun kullanımı, ayarları ve yaygın sorunlarla ilgili en çok merak edilenler.</p>
+
+    <div class="accordion" id="faqAccordion">
+
+        <%# Kategori 1: Genel Sorunlar ve Kurulum %>
+        <h2 class="text-white mt-5 mb-3" style="font-weight: 800; border-bottom: 2px solid #FAA81A;">KURULUM VE YETKİLER</h2>
+        
+        <div class="accordion-item mb-3" style="background-color: #2F3136; border: 1px solid #4f545c;">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button collapsed text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne" style="background-color: #36393f;">
+                    <i class="fas fa-tools me-3" style="color: #5865f2;"></i> Botu sunucuma nasıl davet edebilirim?
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-light">
+                    Avora Bot'u sunucunuza davet etmek için <a href="<BOT_DAVET_LİNKİ>" target="_blank" style="color: #7289DA;">bu bağlantıyı</a> kullanın ve davet sırasında Yönetici (Administrator) yetkisini verdiğinizden emin olun. Bu yetki, botun tüm özelliklerini doğru kullanması için gereklidir.
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item mb-3" style="background-color: #2F3136; border: 1px solid #4f545c;">
+            <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" style="background-color: #36393f;">
+                    <i class="fas fa-shield-alt me-3" style="color: #5865f2;"></i> Panelde sunucumu neden göremiyorum?
+                </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-light">
+                    Web panelinde sunucunuzun görünmesi için:
+                    <ol>
+                        <li>Discord hesabınızın o sunucuda **Yönetici (Administrator)** yetkisine sahip olması gerekir.</li>
+                        <li>Botun o sunucuda aktif olması gerekir.</li>
+                    </ol>
+                    Her ikisi de doğruysa, lütfen panelden çıkış yapıp tekrar giriş yapmayı deneyin.
+                </div>
+            </div>
+        </div>
+
+        <%# Kategori 2: Özellikler ve Ayarlar %>
+        <h2 class="text-white mt-5 mb-3" style="font-weight: 800; border-bottom: 2px solid #FAA81A;">ÖZELLİK VE AYAR SORULARI</h2>
+
+        <div class="accordion-item mb-3" style="background-color: #2F3136; border: 1px solid #4f545c;">
+            <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree" style="background-color: #36393f;">
+                    <i class="fas fa-user-plus me-3" style="color: #FAA81A;"></i> Oto rol sistemi çalışmıyor. Ne yapmalıyım?
+                </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-light">
+                    Oto rolün çalışmama nedenleri genellikle şunlardır:
+                    <ul>
+                        <li>Botun rolü, verilmek istenen rolden **daha alt bir pozisyondadır.** Lütfen bot rolünü, atanacak rolün üstüne taşıyın.</li>
+                        <li>Panelde bir rol seçimi yapılıp kaydetme işlemi yapılmamıştır.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item mb-3" style="background-color: #2F3136; border: 1px solid #4f545c;">
+            <h2 class="accordion-header" id="headingFour">
+                <button class="accordion-button collapsed text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour" style="background-color: #36393f;">
+                    <i class="fas fa-lock me-3" style="color: #FAA81A;"></i> Susturma (Mute) veya Yasaklama (Ban) işlemi neden başarısız oluyor?
+                </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-light">
+                    Bu tür moderasyon işlemlerinde genellikle yetki pozisyonu önemlidir. Botun rolü, **hedef kullanıcının rolünden daha yukarıda** olmalıdır. Ayrıca, botun sunucuda ilgili yetkilere (Moderate Members, Ban Members vb.) sahip olduğundan emin olun.
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <%# Destek Sunucusuna Hızlı Yönlendirme (URL DEĞİŞTİRİLDİ) %>
+    <div class="text-center mt-5 pt-5 pb-5">
+        <h3 class="text-white mb-3">Aradığınız cevabı bulamadınız mı?</h3>
+        <p class="lead text-muted mb-4">Uzman ekibimizden destek almak için Discord sunucumuza katılın.</p>
+        <a href="https://invidget.switchblade.xyz/npm" target="_blank" class="btn btn-primary btn-lg" style="background-color: #7289DA; border-color: #7289DA; font-weight: bold;">
+            <i class="fas fa-headset me-2"></i> Canlı Destek Alın
+        </a>
+    </div>
+
+</div>
+
+<%- include('_footer') %>
